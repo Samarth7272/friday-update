@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Friday Update
 
 A small FastAPI service that turns a week's worth of task updates or commit
@@ -94,3 +95,7 @@ tested it yourself, rather than copying these as-is:
 - A genuine "what I'd improve with more time" only works if it's based on
   problems you actually hit — so this is worth writing after you've used it,
   not before.
+=======
+# friday-update
+FastAPI application that generates professional client Friday update emails using the Groq LLM API.
+>>>>>>> cb37fc61d2bd69bfd383a22d90acffe6efcd1c88
