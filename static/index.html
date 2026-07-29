@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Friday Update — commits in, client email out</title>
+<meta name="description" content="Paste this week's task updates or commit messages and get back a short, professional client-update email." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+
+<div class="page">
+
+  <header class="topbar">
+    <div class="wordmark">
+      <span class="wordmark-mark">✦</span>
+      <span>Friday&nbsp;Update</span>
+    </div>
+    <ol class="week" id="week-dots" aria-label="Day of the week">
+      <li data-day="1">Mon</li>
+      <li data-day="2">Tue</li>
+      <li data-day="3">Wed</li>
+      <li data-day="4">Thu</li>
+      <li data-day="5" class="is-friday">Fri</li>
+    </ol>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Turn this week's commits<br />into Friday's update.</h1>
+      <p class="hero-sub">Drop in this week's task updates or commit messages. Get back a short, client-ready email — written in plain English, not engineer-speak.</p>
+    </section>
+
+    <section class="workbench">
+
+      <!-- INPUT PANEL -->
+      <div class="panel panel-input">
+        <div class="panel-label">
+          <span class="panel-eyebrow">This week</span>
+          <h2>Raw updates</h2>
+        </div>
+
+        <div id="updates-list" class="updates-list">
+          <div class="update-row">
+            <input type="text" class="update-input" placeholder="Fixed auth bug in checkout flow" />
+            <button type="button" class="row-remove" aria-label="Remove this update">×</button>
+          </div>
+          <div class="update-row">
+            <input type="text" class="update-input" placeholder="Added unit tests for payments module" />
+            <button type="button" class="row-remove" aria-label="Remove this update">×</button>
+          </div>
+          <div class="update-row">
+            <input type="text" class="update-input" placeholder="Refactored dashboard queries for speed" />
+            <button type="button" class="row-remove" aria-label="Remove this update">×</button>
+          </div>
+        </div>
+
+        <button type="button" id="add-update-btn" class="add-row">+ Add another update</button>
+
+        <div class="details">
+          <div class="field">
+            <label for="project-name">Project</label>
+            <input type="text" id="project-name" placeholder="the project" />
+          </div>
+          <div class="field">
+            <label for="client-name">Client name</label>
+            <input type="text" id="client-name" placeholder="optional" />
+          </div>
+          <div class="field">
+            <label for="sender-name">Sign off as</label>
+            <input type="text" id="sender-name" placeholder="optional" />
+          </div>
+        </div>
+
+        <button type="button" id="generate-btn" class="generate-btn">
+          <span class="generate-label">Generate update</span>
+          <span class="generate-spinner" aria-hidden="true"></span>
+        </button>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </div>
+
+      <!-- SEAM (animates on generate) -->
+      <div class="seam" id="seam" aria-hidden="true"></div>
+
+      <!-- OUTPUT PANEL -->
+      <div class="panel panel-output">
+        <div class="panel-label panel-label-output">
+          <span class="panel-eyebrow">Ready to send</span>
+          <h2>Client email</h2>
+        </div>
+
+        <div class="letter" id="letter">
+          <p class="letter-placeholder" id="letter-placeholder">Your update will appear here once it's generated.</p>
+          <pre class="letter-text" id="letter-text" hidden></pre>
+        </div>
+
+        <button type="button" id="copy-btn" class="copy-btn" hidden>Copy to clipboard</button>
+        <p id="copy-confirm" class="copy-confirm" aria-live="polite"></p>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>Built with FastAPI, deployed by you.</span>
+    <span id="provider-tag" class="provider-tag"></span>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
